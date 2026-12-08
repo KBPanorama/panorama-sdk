@@ -4500,8 +4500,8 @@ else:
         """
         return mapUserGeoToGeo_t (_hmap, _huser, _bx, _ly)
 
-    mapCompareSystemParametersPro_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapCompareSystemParametersPro', ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAM), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), ctypes.c_long, ctypes.POINTER(mapcreat.LOCALTRANSFORM), ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAM), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), ctypes.c_long, ctypes.POINTER(mapcreat.LOCALTRANSFORM))
-    def mapCompareSystemParametersPro(_mapreg1: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum1: ctypes.POINTER(mapcreat.DATUMPARAM), _ellipsoid1: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), _ttype1: int, _tparm1: ctypes.POINTER(mapcreat.LOCALTRANSFORM), _mapreg2: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum2: ctypes.POINTER(mapcreat.DATUMPARAM), _ellipsoid2: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), _ttype2: int, _tparm2: ctypes.POINTER(mapcreat.LOCALTRANSFORM)) -> int:
+    mapCompareSystemParametersEx_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapCompareSystemParametersEx', ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAMEX), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), ctypes.c_long, ctypes.POINTER(mapcreat.LOCALTRANSFORM), ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAMEX), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), ctypes.c_long, ctypes.POINTER(mapcreat.LOCALTRANSFORM))
+    def mapCompareSystemParametersEx(_mapreg1: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum1: ctypes.POINTER(mapcreat.DATUMPARAMEX), _ellipsoid1: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), _ttype1: int, _tparm1: ctypes.POINTER(mapcreat.LOCALTRANSFORM), _mapreg2: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum2: ctypes.POINTER(mapcreat.DATUMPARAMEX), _ellipsoid2: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), _ttype2: int, _tparm2: ctypes.POINTER(mapcreat.LOCALTRANSFORM)) -> int:
         """
         Сравнить параметры двух систем координат
         
@@ -4524,7 +4524,7 @@ else:
         :returns: При несовпадении каких-либо значений параметров возвращает ненулевое значение Некоторые несовпадающие параметры могут считаться идентичными Например, топографическая карта UTM и обзорно-географическая карта ``UTM`` - обозначают одно и тоже
         :rtype: int
         """
-        return mapCompareSystemParametersPro_t (_mapreg1, _datum1, _ellipsoid1, _ttype1, _tparm1, _mapreg2, _datum2, _ellipsoid2, _ttype2, _tparm2)
+        return mapCompareSystemParametersEx_t (_mapreg1, _datum1, _ellipsoid1, _ttype1, _tparm1, _mapreg2, _datum2, _ellipsoid2, _ttype2, _tparm2)
 
     mapCompareSystemParameters_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapCompareSystemParameters', ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAM), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAM), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM))
     def mapCompareSystemParameters(_mapreg1: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum1: ctypes.POINTER(mapcreat.DATUMPARAM), _ellipsoid1: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), _mapreg2: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum2: ctypes.POINTER(mapcreat.DATUMPARAM), _ellipsoid2: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM)) -> int:
@@ -5330,8 +5330,8 @@ else:
         """
         return mapMapRegisterListParametersPro_t (_hmapreg, _number, _mapreg, _datum, _ellparm, _ttype, _tparm)
 
-    mapAppendMapRegisterListParametersPro_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapAppendMapRegisterListParametersPro', maptype.HMAPREG, maptype.PWCHAR, maptype.PWCHAR, ctypes.c_long, maptype.PWCHAR, ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAM), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), ctypes.c_long, ctypes.POINTER(mapcreat.LOCALTRANSFORM))
-    def mapAppendMapRegisterListParametersPro(_hmapreg: maptype.HMAPREG, _name: mapsyst.WTEXT, _comment: mapsyst.WTEXT, _epsgcode: int, _ident: mapsyst.WTEXT, _mapreg: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum: ctypes.POINTER(mapcreat.DATUMPARAM), _ellparm: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), _ttype: int, _tparm: ctypes.POINTER(mapcreat.LOCALTRANSFORM)) -> int:
+    mapAppendMapRegisterListEx_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapAppendMapRegisterListEx', maptype.HMAPREG, maptype.PWCHAR, maptype.PWCHAR, ctypes.c_long, maptype.PWCHAR, ctypes.POINTER(mapcreat.MAPREGISTEREX), ctypes.POINTER(mapcreat.DATUMPARAMEX), ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), ctypes.c_long, ctypes.POINTER(mapcreat.LOCALTRANSFORM))
+    def mapAppendMapRegisterListEx(_hmapreg: maptype.HMAPREG, _name: mapsyst.WTEXT, _comment: mapsyst.WTEXT, _epsgcode: int, _ident: mapsyst.WTEXT, _mapreg: ctypes.POINTER(mapcreat.MAPREGISTEREX), _datum: ctypes.POINTER(mapcreat.DATUMPARAMEX), _ellparm: ctypes.POINTER(mapcreat.ELLIPSOIDPARAM), _ttype: int, _tparm: ctypes.POINTER(mapcreat.LOCALTRANSFORM)) -> int:
         """
         Добавить запись параметров системы координат
         
@@ -5356,7 +5356,7 @@ else:
         :returns: При ошибке возвращает ноль
         :rtype: int
         """
-        return mapAppendMapRegisterListParametersPro_t (_hmapreg, _name.buffer(), _comment.buffer(), _epsgcode, _ident.buffer(), _mapreg, _datum, _ellparm, _ttype, _tparm)
+        return mapAppendMapRegisterListEx_t (_hmapreg, _name.buffer(), _comment.buffer(), _epsgcode, _ident.buffer(), _mapreg, _datum, _ellparm, _ttype, _tparm)
 
     mapDeleteMapRegisterListParameters_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapDeleteMapRegisterListParameters', maptype.HMAPREG, ctypes.c_long)
     def mapDeleteMapRegisterListParameters(_hmapreg: maptype.HMAPREG, _number: int) -> int:
@@ -9636,6 +9636,24 @@ else:
         """
         return mapOffsetLineEx_t (_hobj, _subject, _radius, _form, _arcdist, _cornerfactor, _calcinmap)
 
+    mapBuildObliqueRectangle_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapBuildObliqueRectangle', maptype.HOBJ, ctypes.POINTER(maptype.DOUBLEPOINT), ctypes.POINTER(maptype.DOUBLEPOINT), ctypes.c_double)
+    def mapBuildObliqueRectangle(_hobj: maptype.HOBJ, _first: ctypes.POINTER(maptype.DOUBLEPOINT), _second: ctypes.POINTER(maptype.DOUBLEPOINT), _width: float) -> int:
+        """
+        Построить наклонный прямоугольник заданной ширины вдоль осевой линии
+        
+        :param _hobj: идентификатор объекта карты в памяти, в который запишутся координаты прямоугольника из ``5`` точек
+        
+        :param _first: координаты первой точки осевой линии в метрах на местности в системе документа
+        
+        :param _second: координаты второй точки осевой линии в метрах на местности в системе документа
+        
+        :param _width: ширина прямоугольника Метрика прямоугольника будет состоять из ``5`` точек
+        
+        :returns: При ошибке возвращает ноль
+        :rtype: int
+        """
+        return mapBuildObliqueRectangle_t (_hobj, _first, _second, _width)
+
     mapBuildAxisLine_t = mapsyst.GetProcAddress(acceslib,ctypes.c_long,'mapBuildAxisLine', maptype.HMAP, maptype.HOBJ, maptype.HOBJ, ctypes.c_double, ctypes.c_double, ctypes.c_long)
     def mapBuildAxisLine(_hmap: maptype.HMAP, _hobj: maptype.HOBJ, _haxis: maptype.HOBJ, _width: float, _length: float, _mode: int) -> int:
         """
@@ -11368,6 +11386,30 @@ else:
            Рекомендуется применять для расчетов окружностей с радиусом в пределах ``500 000`` метров
         """
         return mapGetGeoCircleRadius_t (_first, _middle, _last, _center)
+
+    mapGetGeoCrossPointOnCircle_t = mapsyst.GetProcAddress(acceslib,ctypes.c_double,'mapGetGeoCrossPointOnCircle', ctypes.POINTER(maptype.DOUBLEPOINT), ctypes.POINTER(maptype.DOUBLEPOINT), ctypes.POINTER(maptype.DOUBLEPOINT), ctypes.c_double, ctypes.POINTER(maptype.DOUBLEPOINT))
+    def mapGetGeoCrossPointOnCircle(_first: ctypes.POINTER(maptype.DOUBLEPOINT), _second: ctypes.POINTER(maptype.DOUBLEPOINT), _center: ctypes.POINTER(maptype.DOUBLEPOINT), _radius: float, _crosspoint: ctypes.POINTER(maptype.DOUBLEPOINT)) -> float:
+        """
+        Найти пересечение прямой и окружности
+        
+        :param _first: геодезические координаты первой точки прямой в радианах ``WGS84``
+        
+        :param _second: геодезические координаты второй точки прямой в радианах ``WGS84``
+        
+        :param _center: геодезические координаты окружности в радианах ``WGS84``
+        
+        :param _radius: радиус окружности в метрах
+        
+        :param _crosspoint: геодезические координаты расчетной точки пересечения в радианах ``WGS84``
+        
+        :returns: за пределами окружности, то возвращается значение -1 и координаты точки пересечения Если точек пересечения две, то выбирается точка, расположенная от центра в противоположном от вектора прямой направлении При ошибке возвращает ноль
+        :rtype: float
+        
+        .. note::
+
+           Если точка пересечения прямой и перпендикуляра к прямой из центра окружности оказывается
+        """
+        return mapGetGeoCrossPointOnCircle_t (_first, _second, _center, _radius, _crosspoint)
 
     mapDistance_t = mapsyst.GetProcAddress(acceslib,ctypes.c_double,'mapDistance', ctypes.POINTER(maptype.DOUBLEPOINT), ctypes.POINTER(maptype.DOUBLEPOINT))
     def mapDistance(_point1: ctypes.POINTER(maptype.DOUBLEPOINT), _point2: ctypes.POINTER(maptype.DOUBLEPOINT)) -> float:
